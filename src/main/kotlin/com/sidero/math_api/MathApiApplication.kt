@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class MathApiApplication
 
 fun main(args: Array<String>) {
-	runApplication<MathApiApplication>(*args)
+    runApplication<MathApiApplication>(*args)
 }

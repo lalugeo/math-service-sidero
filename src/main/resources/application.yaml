@@ -1,3 +1,11 @@
 spring:
   application:
     name: math-api
+math_api:
+  fibonacci:
+    algorithm: binets
+    algorithms:
+      binets:
+        upper_limit_max_supported: 10000000
+      recursive:
+        upper_limit_max_supported: 50
