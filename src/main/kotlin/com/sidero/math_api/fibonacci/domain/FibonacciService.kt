@@ -14,6 +14,7 @@ class FibonacciService(
         logger.info { "Fibonacci service initialized with algorithm=${calculator.name}" }
     }
 
+    // TODO: implement timeout for this operation
     fun getFibonacciSeries(n: Int): List<BigInteger> {
         val maxSupportedValue = calculator.getMaxSupportedValue()
         if (n > maxSupportedValue) {

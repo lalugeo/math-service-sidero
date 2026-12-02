@@ -9,5 +9,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 @RestControllerAdvice
 class ApiExceptionHandler {
     @ExceptionHandler(FibonacciInputException::class)
-    fun invalidInput(exception: FibonacciInputException): ProblemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.message)
+    fun invalidInput(exception: FibonacciInputException): ProblemDetail =
+        ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.message)
 }

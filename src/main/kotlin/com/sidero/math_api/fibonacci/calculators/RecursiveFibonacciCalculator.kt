@@ -1,6 +1,7 @@
 package com.sidero.math_api.fibonacci.calculators
 
 import com.sidero.math_api.fibonacci.domain.FibonacciCalculator
+import com.sidero.math_api.fibonacci.domain.FibonacciInputException
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.stereotype.Component
@@ -24,7 +25,12 @@ class RecursiveFibonacciCalculator(
             1 -> BigInteger.ONE // by definition
             else -> calculate(n - 1) + calculate(n - 2)
         }
-    }.getOrThrow()
+    }.getOrElse { error ->
+        when (error) {
+            is StackOverflowError -> throw FibonacciInputException("'n' is too large for the recursive algorithm with the current system resources")
+            else -> throw error
+        }
+    }
 
 
     override fun getMaxSupportedValue(): Int {
